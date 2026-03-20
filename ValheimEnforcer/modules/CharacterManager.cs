@@ -269,7 +269,13 @@ namespace ValheimEnforcer.modules {
                 if (savableChar == null) {
                     if (ValConfig.PreventExternalCustomDataChanges.Value) {
                         if (ValConfig.newCharacterClearCustomData.Value) { __instance.m_customData.Clear(); }
-                        savableChar.PlayerCustomData = __instance.m_customData;
+                        // savableChar is null here — create a new character to store custom data
+                        savableChar = new DataObjects.Character() {
+                            Name = PlayerName,
+                            HostID = playerID,
+                            PlayerCustomData = __instance.m_customData,
+                        };
+                        PlayerCharacter = savableChar;
                     }
                 } else {
                     if (ValConfig.PreventExternalCustomDataChanges.Value) {
